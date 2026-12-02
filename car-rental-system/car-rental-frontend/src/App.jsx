@@ -19,6 +19,10 @@ import AdminAddCar from "./pages/admin/AdminAddCar";
 import AdminEditCar from "./pages/admin/AdminEditCar";
 import AdminBookings from "./pages/admin/AdminBookings";
 
+// Accounts imports
+import AdminAddTransaction from "./pages/admin/accounts/AdminAddTransaction";
+import AdminAllTransactions from "./pages/admin/accounts/AdminAllTransactions";
+
 // Customer imports
 import CustomerCars from "./pages/customer/CustomerCars";
 import CustomerCarDetails from "./pages/customer/CustomerCarDetails";
@@ -32,7 +36,6 @@ function App() {
 
                 {/* ================= PUBLIC PAGES ================= */}
 
-                {/* Public homepage - visitors can browse cars */}
                 <Route
                     path="/"
                     element={<CustomerCars />}
@@ -60,7 +63,6 @@ function App() {
                     }
                 />
 
-                {/* Protected customer car listing */}
                 <Route
                     path="/customer/cars"
                     element={
@@ -137,6 +139,18 @@ function App() {
                     <Route
                         path="bookings"
                         element={<AdminBookings />}
+                    />
+
+                    {/* ================= ACCOUNTS ================= */}
+
+                    <Route
+                        path="accounts/add-transaction"
+                        element={<AdminAddTransaction />}
+                    />
+
+                    <Route
+                        path="accounts/transactions"
+                        element={<AdminAllTransactions />}
                     />
 
                 </Route>

@@ -161,6 +161,7 @@ function CustomerCars() {
             {/* HEADER */}
             <header className="scan-public-header">
 
+                {/* BRAND: LOGO + BRAND NAME */}
                 <div
                     className="scan-public-brand"
                     onClick={() => navigate("/")}
@@ -170,13 +171,17 @@ function CustomerCars() {
                         if (e.key === "Enter") navigate("/");
                     }}
                 >
-                    <div className="scan-brand-name">
-                        SCAN
-                    </div>
+                    <img
+                        src="/logo.webp"
+                        alt="SCAN Logo"
+                        className="scan-header-logo"
+                    />
 
-                    <div className="scan-brand-subtitle">
-                        RENTALS AND TOURISM
-                    </div>
+                    <img
+                        src="/name.webp"
+                        alt="SCAN Rentals and Tourism"
+                        className="scan-header-name"
+                    />
                 </div>
 
                 <div className="scan-header-actions">
@@ -233,13 +238,13 @@ function CustomerCars() {
                         Explore Our <span>Car Collection</span>
                     </h1>
 
-                    <p>
+                    <p style={{ textAlign: "center" }}>
                         Find the right car for your next journey.
                         Comfortable rides, transparent pricing and easy booking.
                     </p>
 
                     <div className="scan-tagline">
-                        SCAN cars. SCAN the town.
+                        Craving a Ride? Grab a SNAC.
                     </div>
                 </div>
             </section>
@@ -439,8 +444,19 @@ function CustomerCars() {
                             ×
                         </button>
 
-                        <div className="scan-modal-logo">
-                            SCAN
+                        {/* BRAND: LOGO + BRAND NAME */}
+                        <div className="scan-public-brand scan-modal-brand">
+                            <img
+                                src="/logo.webp"
+                                alt="SCAN Logo"
+                                className="scan-header-logo"
+                            />
+
+                            <img
+                                src="/name.webp"
+                                alt="SCAN Rentals and Tourism"
+                                className="scan-header-name"
+                            />
                         </div>
 
                         <h2 id="scan-auth-title">

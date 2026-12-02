@@ -2,7 +2,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import authService from "../services/authService";
 import "./Dashboard.css";
-import Brand from "../components/Brand";
 
 function Dashboard() {
     const navigate = useNavigate();
@@ -44,8 +43,12 @@ function Dashboard() {
             {/* Sidebar */}
             <aside className="customer-sidebar">
 
-               <div className="sidebar-brand">
-                    <Brand />
+                <div className="sidebar-brand">
+                    <img
+                        src="/logo.webp"
+                        alt="SCAN Rentals and Tourism"
+                        className="customer-sidebar-logo"
+                    />
                 </div>
 
                 <div className="sidebar-section-title">
@@ -74,6 +77,7 @@ function Dashboard() {
                 </nav>
 
                 <div className="sidebar-bottom">
+
                     <div className="sidebar-user">
                         <div className="user-avatar">
                             {user?.fullName?.charAt(0)?.toUpperCase() || "U"}
@@ -92,13 +96,19 @@ function Dashboard() {
                         <span>↪</span>
                         Logout
                     </button>
+
                 </div>
 
             </aside>
 
             {/* Main Content */}
             <main className="dashboard-main">
-
+                <img
+                    src="/name.webp"
+                    alt="SCAN Rentals"
+                    className="customer-dashboard-name"
+                />
+                {/* Topbar */}
                 <header className="dashboard-topbar">
                     <div>
                         <h1>Customer Dashboard</h1>
@@ -113,6 +123,7 @@ function Dashboard() {
                     </div>
                 </header>
 
+                {/* Welcome Section */}
                 <section className="dashboard-welcome">
                     <div>
                         <h2>
@@ -126,6 +137,7 @@ function Dashboard() {
                     </div>
                 </section>
 
+                {/* Quick Access */}
                 <section className="dashboard-section">
                     <div className="dashboard-section-header">
                         <h2>Quick Access</h2>
@@ -177,6 +189,7 @@ function Dashboard() {
                     </div>
                 </section>
 
+                {/* How It Works */}
                 <section className="dashboard-info">
                     <h3>How it works</h3>
 
@@ -201,11 +214,13 @@ function Dashboard() {
                     </div>
                 </section>
 
+                {/* Footer */}
                 <footer className="dashboard-footer">
-                    © {new Date().getFullYear()} Car Rental Management System
+                    © {new Date().getFullYear()} SCAN Rentals & Tourism
                 </footer>
 
             </main>
+
         </div>
     );
 }

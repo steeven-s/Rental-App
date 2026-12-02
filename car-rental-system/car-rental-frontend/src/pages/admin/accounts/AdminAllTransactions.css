@@ -1,0 +1,313 @@
+
+.account-balance-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #172033;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.account-balance-label {
+    display: block;
+    color: #c5ccda;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.account-balance-card h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.account-refresh-btn {
+    background: #ffffff;
+    color: #172033;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-filter-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(20, 30, 50, 0.05);
+}
+
+.account-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.account-filter-card .account-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.account-filter-card .account-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #344054;
+}
+
+.account-filter-card .account-form-group input,
+.account-filter-card .account-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-size: 13px;
+    background: #ffffff;
+    color: #172033;
+    outline: none;
+}
+
+.account-filter-card .account-form-group input:focus,
+.account-filter-card .account-form-group select:focus {
+    border-color: #2563eb;
+}
+
+.account-filter-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.account-filter-btn,
+.account-reset-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-filter-btn {
+    background: #172033;
+    color: #ffffff;
+}
+
+.account-reset-btn {
+    background: #eef1f6;
+    color: #344054;
+}
+
+.account-table-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 20px rgba(20, 30, 50, 0.05);
+}
+
+.account-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.account-table-header h3 {
+    margin: 0;
+    color: #172033;
+    font-size: 18px;
+}
+
+.account-table-header span {
+    color: #7b8495;
+    font-size: 13px;
+}
+
+.account-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.account-transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+.account-transactions-table th {
+    background: #f6f8fc;
+    color: #596273;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 14px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e8ebf0;
+}
+
+.account-transactions-table td {
+    padding: 15px 14px;
+    font-size: 13px;
+    color: #344054;
+    border-bottom: 1px solid #edf0f4;
+    vertical-align: top;
+}
+
+.account-transactions-table tbody tr:hover {
+    background: #fafbfe;
+}
+
+.transaction-type-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.income-badge {
+    background: #e7f8ef;
+    color: #168447;
+}
+
+.expense-badge {
+    background: #fff0ed;
+    color: #c84332;
+}
+
+.transaction-income {
+    color: #168447;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.transaction-expense {
+    color: #c84332;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.transaction-description {
+    font-weight: 600;
+    color: #172033;
+    min-width: 150px;
+    overflow-wrap: anywhere;
+}
+
+.transaction-driver {
+    color: #7b8495;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.expense-breakdown {
+    color: #596273;
+    font-size: 12px;
+    line-height: 1.7;
+    min-width: 220px;
+}
+
+.expense-breakdown strong {
+    display: block;
+    color: #172033;
+    margin-top: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.transaction-muted {
+    color: #a0a7b4;
+}
+
+.account-table-message {
+    text-align: center;
+    padding: 45px 20px;
+    color: #7b8495;
+    font-size: 14px;
+}
+
+.account-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 20px;
+    margin-top: 10px;
+    border-top: 1px solid #edf0f4;
+    color: #596273;
+    font-size: 13px;
+}
+
+.account-pagination-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.account-pagination-buttons button {
+    border: 1px solid #dce1e8;
+    background: #ffffff;
+    color: #344054;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.account-pagination-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1000px) {
+    .account-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .account-balance-card {
+        padding: 20px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .account-balance-card h2 {
+        font-size: 25px;
+    }
+
+    .account-filter-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .account-filter-actions {
+        flex-direction: column;
+    }
+
+    .account-filter-btn,
+    .account-reset-btn {
+        width: 100%;
+    }
+
+    .account-table-card {
+        padding: 15px;
+    }
+
+    .account-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .account-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

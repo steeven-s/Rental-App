@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import authService from "../services/authService";
-import Brand from "../components/Brand";
 import "./Login.css";
 
 function Register() {
@@ -97,7 +96,11 @@ function Register() {
             <div className="login-card">
 
                 <div className="auth-brand">
-                    <Brand variant="light" align="center" />
+                    <img
+                        src="/name.webp"
+                        alt="SCAN Rentals and Tourism"
+                        className="auth-logo"
+                    />
                 </div>
 
                 <h2>Create Account</h2>
@@ -206,7 +209,8 @@ function Register() {
 
             </div>
         </div>
-    );
+);
+
 }
 
 export default Register;

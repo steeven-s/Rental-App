@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import authService from "../services/authService";
-import Brand from "../components/Brand";
 import "./Login.css";
 
 function Login() {
@@ -10,12 +9,28 @@ function Login() {
     const location = useLocation();
 
     const [formData, setFormData] = useState({
-        email: "",
+        identifier: "",
         password: ""
     });
 
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+
+    const validateIdentifier = (value) => {
+        const identifier = value.trim();
+
+        if (identifier.includes("@")) {
+            const emailRegex =
+                /^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+            return emailRegex.test(identifier);
+        }
+
+        const phone = identifier.replace(/[\s\-()]/g, "");
+        const phoneRegex = /^\+?[1-9]\d{9,14}$/;
+
+        return phoneRegex.test(phone);
+    };
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -30,8 +45,15 @@ function Login() {
         event.preventDefault();
         setError("");
 
-        if (!formData.email.trim() || !formData.password) {
-            setError("Please enter both email and password.");
+        const identifier = formData.identifier.trim();
+
+        if (!identifier || !formData.password) {
+            setError("Please enter your email or phone number and password.");
+            return;
+        }
+
+        if (!validateIdentifier(identifier)) {
+            setError("Please enter a valid email or phone number.");
             return;
         }
 
@@ -39,7 +61,7 @@ function Login() {
             setLoading(true);
 
             const response = await authService.login({
-                email: formData.email.trim(),
+                identifier,
                 password: formData.password
             });
 
@@ -48,7 +70,6 @@ function Login() {
             } else {
                 const requestedPage = location.state?.from;
 
-                // Allow customer redirects only to internal customer routes
                 const isValidCustomerRoute =
                     typeof requestedPage === "string" &&
                     requestedPage.startsWith("/customer/") &&
@@ -60,12 +81,13 @@ function Login() {
                     navigate("/customer/dashboard", { replace: true });
                 }
             }
-
         } catch (err) {
             if (err.response?.status === 401) {
-                setError("Invalid email or password.");
+                setError("Invalid email/phone number or password.");
             } else if (err.response?.status === 403) {
-                setError("Your account is disabled. Contact the administrator.");
+                setError(
+                    "Your account is disabled. Contact the administrator."
+                );
             } else {
                 setError(
                     err.response?.data?.message ||
@@ -82,7 +104,11 @@ function Login() {
             <div className="login-card">
 
                 <div className="auth-brand">
-                    <Brand variant="light" align="center" />
+                    <img
+                        src="/name.webp"
+                        alt="SCAN Rentals and Tourism"
+                        className="auth-logo"
+                    />
                 </div>
 
                 <h2>Welcome Back!</h2>
@@ -99,14 +125,14 @@ function Login() {
                 <form onSubmit={handleSubmit}>
 
                     <div className="form-group">
-                        <label>Email</label>
+                        <label>Email or Phone Number</label>
                         <input
-                            type="email"
-                            name="email"
-                            placeholder="Enter your email"
-                            value={formData.email}
+                            type="text"
+                            name="identifier"
+                            placeholder="Enter email or phone number"
+                            value={formData.identifier}
                             onChange={handleChange}
-                            autoComplete="email"
+                            autoComplete="username"
                             required
                         />
                     </div>

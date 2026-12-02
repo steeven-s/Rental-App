@@ -22,14 +22,19 @@
 }
 
 .sidebar-brand {
-    display: flex;
+    display: block;
     align-items: center;
     padding: 5px 8px 25px;
     border-bottom: 1px solid #374151;
 }
 
-.sidebar-brand .scan-brand-name {
-    font-size: 46px;
+/* SCAN Logo */
+
+.customer-sidebar-logo {
+    width: 115px;
+    height: auto;
+    max-height: 55px;
+    object-fit: contain;
 }
 
 .brand-icon {
@@ -399,6 +404,11 @@
         padding-bottom: 15px;
     }
 
+    .customer-sidebar-logo {
+        width: 100px;
+        max-height: 45px;
+    }
+
     .sidebar-section-title {
         margin-top: 15px;
     }
@@ -466,4 +476,12 @@
     .dashboard-steps {
         grid-template-columns: 1fr;
     }
+}
+.customer-dashboard-name {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 12px;
 }

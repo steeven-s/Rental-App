@@ -7,6 +7,8 @@
     font-family: Inter, Arial, sans-serif;
 }
 
+/* ================= HERO SECTION ================= */
+
 .cars-hero {
     background: linear-gradient(120deg, #101d35, #234a80);
     color: white;
@@ -34,10 +36,15 @@
 
 .cars-hero p {
     max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
     line-height: 1.7;
     color: #dbeafe;
     font-size: 14px;
+    text-align: center;
 }
+
+/* ================= SECTION HEADING ================= */
 
 .cars-section-heading {
     display: flex;
@@ -65,6 +72,8 @@
     font-size: 12px;
     font-weight: 700;
 }
+
+/* ================= FILTERS ================= */
 
 .cars-filter-panel {
     display: grid;
@@ -105,6 +114,8 @@
     font-weight: 700;
     cursor: pointer;
 }
+
+/* ================= CAR GRID ================= */
 
 .customer-car-grid {
     display: grid;
@@ -240,6 +251,8 @@
     background: #1d4ed8;
 }
 
+/* ================= LOADING / ERROR / EMPTY ================= */
+
 .cars-state {
     background: white;
     border: 1px solid #e8edf5;
@@ -278,79 +291,64 @@
     }
 }
 
-@media (max-width: 1100px) {
-    .customer-car-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .cars-filter-panel {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 650px) {
-    .cars-hero {
-        padding: 30px 22px;
-    }
-
-    .customer-car-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .cars-filter-panel {
-        grid-template-columns: 1fr;
-    }
-
-    .cars-section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .customer-car-image {
-        height: 220px;
-    }
-}
-
-/* ================= SCAN PUBLIC HEADER ================= */
+/* ================= PUBLIC HEADER ================= */
 
 .scan-public-header {
     width: 100%;
     min-height: 82px;
     padding: 12px 5%;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 15px;
     background: #ffffff;
     border-bottom: 1px solid #e8e8e8;
     box-sizing: border-box;
 }
 
+/* LOGO + BRAND NAME: KEEP SIDE BY SIDE */
+
 .scan-public-brand {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start;
+    flex-wrap: nowrap !important;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    width: auto;
     cursor: pointer;
-    display: inline-flex;
-    flex-direction: column;
     line-height: 1;
 }
 
-.scan-brand-name {
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: 3px;
-    color: #111827;
+.scan-header-logo {
+    width: 65px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
 }
 
-.scan-brand-subtitle {
-    margin-top: 5px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #64748b;
+.scan-header-name {
+    width: 180px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
 }
+
+/* HEADER BUTTONS */
 
 .scan-header-actions {
     display: flex;
+    flex-direction: row;
     align-items: center;
+    justify-content: flex-end;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 .scan-login-btn,
@@ -361,6 +359,7 @@
     font-weight: 700;
     cursor: pointer;
     transition: 0.2s ease;
+    white-space: nowrap;
 }
 
 .scan-login-btn {
@@ -383,12 +382,14 @@
     background: #334155;
 }
 
+/* ================= TAGLINE ================= */
+
 .scan-tagline {
     margin-top: 20px;
     font-size: 17px;
     font-weight: 800;
     letter-spacing: 0.5px;
-    color: #111827;
+    color: #DBEAFE;
 }
 
 /* ================= AUTH POPUP ================= */
@@ -448,12 +449,30 @@
     background: #e2e8f0;
 }
 
+/* POPUP BRANDING */
+
+.scan-modal-brand {
+    justify-content: center;
+    margin: 0 auto 16px;
+    width: fit-content;
+}
+
+.scan-modal-image-logo {
+    width: 160px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
+}
+
 .scan-modal-logo {
     font-size: 38px;
     font-weight: 900;
     letter-spacing: 4px;
     color: #111827;
 }
+
+/* POPUP CONTENT */
 
 .scan-auth-modal h2 {
     margin: 17px 0 10px;
@@ -507,31 +526,77 @@
     font-size: 12px;
 }
 
-/* ================= RESPONSIVE HEADER AND POPUP ================= */
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+    .customer-car-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cars-filter-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 650px) {
+    .cars-hero {
+        padding: 30px 22px;
+    }
+
+    .customer-car-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cars-filter-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .cars-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .customer-car-image {
+        height: 220px;
+    }
+}
+
+/* MOBILE HEADER */
 
 @media (max-width: 600px) {
     .scan-public-header {
         min-height: 70px;
-        padding: 10px 4%;
+        padding: 10px 3%;
+        gap: 8px;
     }
 
-    .scan-brand-name {
-        font-size: 27px;
+    .scan-public-brand {
+        gap: 5px;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        min-width: 0;
     }
 
-    .scan-brand-subtitle {
-        font-size: 8px;
-        letter-spacing: 1.5px;
+    .scan-header-logo {
+        width: 43px;
+        height: 43px;
+    }
+
+    .scan-header-name {
+        width: 115px;
+        height: 43px;
     }
 
     .scan-header-actions {
-        gap: 7px;
+        gap: 6px;
     }
 
     .scan-login-btn,
     .scan-signup-btn {
-        padding: 9px 12px;
-        font-size: 12px;
+        padding: 8px 10px;
+        font-size: 11px;
     }
 
     .scan-auth-modal {
@@ -540,5 +605,35 @@
 
     .scan-auth-modal h2 {
         font-size: 20px;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 380px) {
+    .scan-public-header {
+        padding-left: 2%;
+        padding-right: 2%;
+        gap: 5px;
+    }
+
+    .scan-header-logo {
+        width: 36px;
+        height: 38px;
+    }
+
+    .scan-header-name {
+        width: 100px;
+        height: 38px;
+    }
+
+    .scan-header-actions {
+        gap: 4px;
+    }
+
+    .scan-login-btn,
+    .scan-signup-btn {
+        padding: 7px 8px;
+        font-size: 10px;
     }
 }

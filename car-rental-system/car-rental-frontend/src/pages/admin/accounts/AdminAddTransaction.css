@@ -1,0 +1,185 @@
+
+.account-page {
+    padding: 25px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.account-page-header {
+    margin-bottom: 25px;
+}
+
+.account-page-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: #172033;
+}
+
+.account-page-header p {
+    margin: 0;
+    color: #7b8495;
+    font-size: 14px;
+}
+
+.account-transaction-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    max-width: 750px;
+    box-shadow: 0 4px 20px rgba(20, 30, 50, 0.06);
+}
+
+.account-type-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e8ebf0;
+    padding-bottom: 15px;
+}
+
+.account-type-tabs button {
+    border: 1px solid #dce1e8;
+    background: #f7f8fa;
+    color: #596273;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-type-tabs button.active.income-tab {
+    background: #e7f8ef;
+    border-color: #27ae60;
+    color: #168447;
+}
+
+.account-type-tabs button.active.expense-tab {
+    background: #fff0ed;
+    border-color: #e05a47;
+    color: #c84332;
+}
+
+.account-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.account-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344054;
+}
+
+.account-form-group input,
+.account-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: #172033;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.account-form-group input:focus,
+.account-form-group textarea:focus {
+    border-color: #2563eb;
+}
+
+.account-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.account-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.account-expense-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f6f8fc;
+    border: 1px solid #e6eaf1;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 5px 0 20px;
+}
+
+.account-expense-total span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #596273;
+}
+
+.account-expense-total strong {
+    font-size: 22px;
+    color: #c84332;
+}
+
+.account-submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    background: #172033;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.account-submit-btn:hover {
+    opacity: 0.9;
+}
+
+.account-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.account-alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.account-alert.success {
+    background: #e7f8ef;
+    color: #168447;
+    border: 1px solid #b8e8cc;
+}
+
+.account-alert.error {
+    background: #fff0ed;
+    color: #c84332;
+    border: 1px solid #f3c2b9;
+}
+
+@media (max-width: 700px) {
+    .account-page {
+        padding: 15px;
+    }
+
+    .account-transaction-card {
+        padding: 18px;
+    }
+
+    .account-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .account-page-header h1 {
+        font-size: 24px;
+    }
+}
