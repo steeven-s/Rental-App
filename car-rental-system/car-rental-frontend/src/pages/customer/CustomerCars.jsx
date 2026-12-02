@@ -244,7 +244,7 @@ function CustomerCars() {
                     </p>
 
                     <div className="scan-tagline">
-                        Craving a Ride? Grab a SNAC.
+                        Craving a Ride? Grab a SNAC! 🚗
                     </div>
                 </div>
             </section>

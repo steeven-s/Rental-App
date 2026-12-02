@@ -45,7 +45,7 @@ function AdminSidebar({ isOpen, onClose }) {
             >
                 <img
                     src="/logo.webp"
-                    alt="SCAN Rentals and Tourism"
+                    alt="SNAC Rentals and Tourism"
                     style={{
                         width: "110px",
                         maxWidth: "100%",

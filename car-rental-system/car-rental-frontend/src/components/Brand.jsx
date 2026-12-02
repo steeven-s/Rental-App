@@ -4,12 +4,12 @@ import "./Brand.css";
 function Brand() {
     return (
         <div className="scan-brand">
-            <div className="scan-brand-name">SCAN</div>
+            {/* <div className="scan-brand-name">SCAN</div>
             <div className="scan-brand-subtitle">
                 RENTALS & TOURISM
-            </div>
+            </div> */}
             <div className="scan-brand-tagline">
-                SCAN cars. SCAN the town.
+               Craving for a ride? Grab a SNAC! 🚗
             </div>
         </div>
     );

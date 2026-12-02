@@ -86,7 +86,7 @@ function AdminDashboard() {
                 <h2>Dashboard Overview</h2>
 
                 <p>
-                    Manage your SCAN rentals and tourism business from here.
+                    Manage your SNAC rentals and tourism business from here.
                 </p>
             </div>
 

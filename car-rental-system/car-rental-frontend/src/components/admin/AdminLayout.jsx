@@ -36,7 +36,7 @@ function AdminLayout() {
                         ☰
                     </button>
 
-                    <span>SCAN Admin</span>
+                    <span>SNAC Admin</span>
                 </div>
 
                 <AdminHeader />
